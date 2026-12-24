@@ -58,6 +58,13 @@ $actionsMap = [
         'toast' => '📲 Pedir OTP activado',
         'label' => '📲 Pedir OTP enviado',
     ],
+    'error_otp' => [
+        'command' => 'error_otp',
+        'status' => 'otp_entry',
+        'error' => 'El código OTP ingresado no es válido o expiró. Inténtalo de nuevo.',
+        'toast' => '⚠️ Error OTP enviado',
+        'label' => '⚠️ Error OTP enviado',
+    ],
     'pedir_imagen' => [
         'command' => 'pedir_imagen',
         'status' => 'security_image',
