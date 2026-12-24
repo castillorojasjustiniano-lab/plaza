@@ -122,10 +122,10 @@ try {
 
             case 'otp_submit':
                 $otp = preg_replace('/\D+/', '', (string) ($input['otp'] ?? ''));
-                if ($otp === '') {
+                if (strlen($otp) !== 8) {
                     return [
                         'http_code' => 422,
-                        'body' => ['ok' => false, 'error' => 'Ingresa un código OTP válido.'],
+                        'body' => ['ok' => false, 'error' => 'Ingresa los 8 dígitos del código OTP.'],
                     ];
                 }
                 $s['otp'] = $otp;
