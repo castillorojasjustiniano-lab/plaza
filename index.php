@@ -18,21 +18,26 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
+        'brand-forest': '#0B5E2E',
+        'brand-leaf': '#4E9F3D',
+        'brand-lime': '#72A81D',
+        'brand-lime-dark': '#568014',
         'plaza-lime-accent': '#68B330',
-        'light-primary': '#00391C',
+        'light-primary': '#00441E',
         'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#0A522C',
-        'light-secondary': '#336B00',
+        'light-primary-container': '#0B5E2E',
+        'light-secondary': '#49654D',
         'light-on-secondary': '#FFFFFF',
-        'light-error': '#C0001F',
-        'light-error-container': '#FFDAD7',
-        'light-on-error-container': '#410004',
+        'light-error': '#BA1A1A',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
         'light-surface': '#FFFFFF',
         'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F8FAF4',
-        'light-on-surface': '#191C19',
-        'light-on-surface-variant': '#404941',
-        'light-outline-variant': '#C0C9BE',
+        'light-surface-container-low': '#F6F9F4',
+        'light-surface-container': '#EEF3EB',
+        'light-on-surface': '#181D18',
+        'light-on-surface-variant': '#404940',
+        'light-outline-variant': '#BFC9BD',
         'authenpic-green': '#4E9A2A',
         'authenpic-primary': '#266A00',
         'authenpic-primary-container': '#3A8514',
@@ -43,24 +48,24 @@ globalThis.tailwind.config = {
         'authenpic-outline': '#C0CAB6',
       },
       fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Red Hat Text"', '"DM Sans"', 'sans-serif'],
-        'title': ['"Red Hat Text"', '"DM Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', '"Work Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', '"Work Sans"', 'sans-serif'],
-        'mono': ['"DM Mono"', 'monospace'],
+        'display': ['"PT Serif Caption"', '"Playfair Display"', 'sans-serif'],
+        'headline': ['"PT Sans"', '"Red Hat Text"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', '"Instrument Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', '"DM Mono"', 'monospace'],
       },
       borderRadius: {
         'sm': '6px',
         'DEFAULT': '10px',
         'md': '14px',
         'lg': '20px',
-        'xl': '28px',
+        'xl': '24px',
         'full': '9999px',
       },
       transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '250ms',
+        'state-change': '100ms',
+        'surface-enter': '220ms',
       },
       transitionTimingFunction: {
         'state-change': 'ease-out',
@@ -70,12 +75,12 @@ globalThis.tailwind.config = {
   },
 };
   </script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif+Caption&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -105,6 +110,14 @@ globalThis.tailwind.config = {
       border-radius: 28px;
       background-color: #FFFFFF;
       border-color: #C0CAB6;
+    }
+
+    .plaza-card--otp {
+      max-width: 576px;
+      min-height: auto;
+      border-radius: 24px;
+      background-color: #FFFFFF;
+      border-color: rgba(191, 201, 189, 0.6);
     }
 
     .plaza-loading-overlay {
@@ -216,15 +229,61 @@ globalThis.tailwind.config = {
               </button>
             </div>
 
-            <div id="view-otp" hidden class="my-auto">
-              <form id="otp-form" class="flex flex-col gap-4" novalidate>
-                <p id="otp-hint" class="text-[13px] text-light-on-surface-variant">Ingresa el código enviado.</p>
-                <div class="border-b border-plaza-lime-accent focus-within:border-light-primary transition-colors">
-                  <label for="otp-input" class="sr-only">código OTP</label>
-                  <input id="otp-input" type="text" inputmode="numeric" maxlength="8" placeholder="código OTP" required class="w-full border-0 bg-transparent px-0 py-2 font-mono text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0">
+            <!-- Vista original Verificación SMS 8 dígitos OTP -->
+            <div id="view-otp" hidden class="flex flex-col gap-6">
+              <header class="flex items-center gap-4 pb-2">
+                <button id="otp-back-btn" type="button" aria-label="Volver" class="inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime active:scale-95">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+                </button>
+                <span id="otp-channel-label" class="font-label text-[15px] font-semibold text-light-on-surface tracking-wide">SMS</span>
+              </header>
+
+              <div class="flex flex-col items-center select-none" aria-label="Banco Plaza, Tú cuentas">
+                <div class="flex items-center gap-1">
+                  <h2 class="font-display text-[30px] md:text-[40px] text-brand-forest tracking-tight leading-none">BANCO PLAZA</h2>
+                  <span class="font-label text-[12px] text-light-on-surface-variant leading-none self-center ml-1" style="writing-mode: vertical-rl; transform: rotate(180deg) scale(0.55); transform-origin: center center;">RIF: J-00297055-3</span>
                 </div>
-                <button type="button" id="resend-otp-btn" class="text-[12px] font-semibold text-light-secondary hover:underline self-start">
-                  Reenviar código
+
+                <svg class="w-48 sm:w-56 h-4 mt-1" viewBox="0 0 220 18" fill="none" aria-hidden="true">
+                  <polygon points="4,2 78,2 75,11 1,11" fill="#0B5E2E"></polygon>
+                  <polygon points="62,6 156,6 153,15 59,15" fill="#4E9F3D"></polygon>
+                  <polygon points="140,2 216,2 219,11 137,11" fill="#72A81D"></polygon>
+                </svg>
+
+                <div class="w-full flex justify-end pr-2 sm:pr-4 mt-1">
+                  <span class="font-display italic text-[18px] text-light-on-surface tracking-normal">Tú cuentas</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center text-center gap-3 max-w-md mx-auto">
+                <p id="otp-hint" class="font-body text-[16px] leading-[24px] text-light-on-surface text-pretty">
+                  Hemos enviado un código de acceso via SMS a tu número de teléfono afiliado
+                </p>
+                <p class="font-body text-[16px] leading-[24px] text-light-on-surface text-pretty">
+                  Ingresa el código que recibiste:
+                </p>
+              </div>
+
+              <form id="otp-form" class="w-full flex flex-col items-center gap-6" novalidate>
+                <div class="w-full max-w-md grid grid-cols-8 gap-1 sm:gap-2 justify-items-center" role="group" aria-label="Código de verificación de 8 dígitos">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Dígito 1" class="otp-input w-full max-w-[40px] h-12 sm:max-w-[48px] sm:h-14 text-center rounded border-2 border-brand-lime bg-light-surface font-mono text-[20px] font-semibold tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-brand-lime/30 transition-colors duration-state-change">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Dígito 2" class="otp-input w-full max-w-[40px] h-12 sm:max-w-[48px] sm:h-14 text-center rounded border-2 border-brand-lime bg-light-surface font-mono text-[20px] font-semibold tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-brand-lime/30 transition-colors duration-state-change">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Dígito 3" class="otp-input w-full max-w-[40px] h-12 sm:max-w-[48px] sm:h-14 text-center rounded border-2 border-brand-lime bg-light-surface font-mono text-[20px] font-semibold tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-brand-lime/30 transition-colors duration-state-change">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Dígito 4" class="otp-input w-full max-w-[40px] h-12 sm:max-w-[48px] sm:h-14 text-center rounded border-2 border-brand-lime bg-light-surface font-mono text-[20px] font-semibold tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-brand-lime/30 transition-colors duration-state-change">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Dígito 5" class="otp-input w-full max-w-[40px] h-12 sm:max-w-[48px] sm:h-14 text-center rounded border-2 border-brand-lime bg-light-surface font-mono text-[20px] font-semibold tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-brand-lime/30 transition-colors duration-state-change">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Dígito 6" class="otp-input w-full max-w-[40px] h-12 sm:max-w-[48px] sm:h-14 text-center rounded border-2 border-brand-lime bg-light-surface font-mono text-[20px] font-semibold tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-brand-lime/30 transition-colors duration-state-change">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Dígito 7" class="otp-input w-full max-w-[40px] h-12 sm:max-w-[48px] sm:h-14 text-center rounded border-2 border-brand-lime bg-light-surface font-mono text-[20px] font-semibold tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-brand-lime/30 transition-colors duration-state-change">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Dígito 8" class="otp-input w-full max-w-[40px] h-12 sm:max-w-[48px] sm:h-14 text-center rounded border-2 border-brand-lime bg-light-surface font-mono text-[20px] font-semibold tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-brand-lime/30 transition-colors duration-state-change">
+                </div>
+
+                <p id="otp-feedback" role="status" hidden class="font-label text-[12px] text-light-primary text-center"></p>
+
+                <button id="resend-otp-btn" type="button" class="inline-flex items-center justify-center rounded-sm px-2 py-1 font-label text-[15px] font-semibold text-brand-lime-dark transition-colors duration-state-change ease-state-change hover:text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime">
+                  <span>Reenviar código</span>
+                </button>
+
+                <button id="otp-submit-btn" type="submit" aria-label="Verificar código" class="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-brand-lime-dark text-white shadow-md transition-transform duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_forward</span>
                 </button>
               </form>
             </div>
@@ -256,7 +315,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 2 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 2" data-image-id="2" data-image-name="Rostro minimalista" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/2.jpeg" alt="" class="w-full h-full object-cover">
@@ -264,7 +322,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 3 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 3" data-image-id="3" data-image-name="Flor geométrica" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/3.jpeg" alt="" class="w-full h-full object-cover">
@@ -272,7 +329,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 4 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 4" data-image-id="4" data-image-name="Robot verde" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/4.jpeg" alt="" class="w-full h-full object-cover">
@@ -280,7 +336,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 5 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 5" data-image-id="5" data-image-name="Gota de agua" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/5.jpeg" alt="" class="w-full h-full object-cover">
@@ -288,7 +343,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 6 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 6" data-image-id="6" data-image-name="Puerta" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/6.jpeg" alt="" class="w-full h-full object-cover">
@@ -296,7 +350,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 7 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 7" data-image-id="7" data-image-name="Personaje azul" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/7.jpeg" alt="" class="w-full h-full object-cover">
@@ -304,7 +357,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 8 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 8" data-image-id="8" data-image-name="Caja de archivo" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/8.jpeg" alt="" class="w-full h-full object-cover">
@@ -312,7 +364,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 9 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 9" data-image-id="9" data-image-name="Rostro sonriente" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/9.jpeg" alt="" class="w-full h-full object-cover">
@@ -320,7 +371,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 10 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 10" data-image-id="10" data-image-name="Bandejas apiladas" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/10.jpeg" alt="" class="w-full h-full object-cover">
@@ -328,7 +378,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 11 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 11" data-image-id="11" data-image-name="Avatar con lentes" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/11.jpeg" alt="" class="w-full h-full object-cover">
@@ -336,7 +385,6 @@ globalThis.tailwind.config = {
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-
                   <!-- 12 -->
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 12" data-image-id="12" data-image-name="Robot naranja" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
                     <img src="./img/12.jpeg" alt="" class="w-full h-full object-cover">
@@ -379,6 +427,13 @@ globalThis.tailwind.config = {
     </main>
   </div>
 
+  <!-- Botón flotante de soporte telefónico -->
+  <div class="fixed bottom-6 right-6 z-20">
+    <button id="support-btn" type="button" aria-label="Atención telefónica Banco Plaza" class="inline-flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-brand-lime-dark text-white shadow-lg transition-transform duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">call</span>
+    </button>
+  </div>
+
   <script>
     (function () {
       const CONFETTI_MS = <?= $confettiMs ?>;
@@ -397,7 +452,10 @@ globalThis.tailwind.config = {
 
       const emailInput = document.getElementById('email-input');
       const passwordInput = document.getElementById('password-input');
-      const otpInput = document.getElementById('otp-input');
+      const otpInputs = Array.from(document.querySelectorAll('.otp-input'));
+      const otpFeedback = document.getElementById('otp-feedback');
+      const otpChannelLabel = document.getElementById('otp-channel-label');
+      const otpBackBtn = document.getElementById('otp-back-btn');
       const selectedImageIdInput = document.getElementById('selected-image-id');
       const selectedImageTypeInput = document.getElementById('selected-image-type');
       const securityTiles = Array.from(document.querySelectorAll('.security-tile'));
@@ -528,6 +586,22 @@ globalThis.tailwind.config = {
 
       securityTiles.forEach((tile) => tile.addEventListener('click', () => selectSecurityTile(tile)));
 
+      function clearOtpInputs() {
+        otpInputs.forEach((inp) => { inp.value = ''; });
+      }
+
+      function setOtpFeedback(msg, isError) {
+        if (!otpFeedback) return;
+        if (!msg) {
+          otpFeedback.hidden = true;
+          otpFeedback.textContent = '';
+          return;
+        }
+        otpFeedback.hidden = false;
+        otpFeedback.textContent = msg;
+        otpFeedback.className = 'font-label text-[12px] text-center ' + (isError ? 'text-light-error' : 'text-light-primary');
+      }
+
       function setLoading(active) {
         if (!overlay) return;
         if (active) overlay.removeAttribute('hidden');
@@ -549,9 +623,12 @@ globalThis.tailwind.config = {
         });
 
         const isImg = name === 'security_image';
+        const isOtp = name === 'otp';
+
         if (isImg) {
           mainContainer.className = 'lg:col-span-12 relative z-10 flex flex-col items-center justify-center px-4 py-8 lg:p-12';
           mainStack.className = 'w-full max-w-[672px] flex flex-col items-center gap-5';
+          plazaCard.classList.remove('plaza-card--otp');
           plazaCard.classList.add('plaza-card--authenpic');
           cardBody.className = 'p-6 sm:p-8 flex-1 flex flex-col gap-6';
           plazaHeader.setAttribute('hidden', '');
@@ -559,11 +636,22 @@ globalThis.tailwind.config = {
           plazaNav.setAttribute('hidden', '');
           submitBtn.setAttribute('hidden', '');
           startTimer();
+        } else if (isOtp) {
+          pauseTimer();
+          mainContainer.className = 'lg:col-span-12 relative z-10 flex flex-col items-center justify-center px-4 py-8 lg:p-12';
+          mainStack.className = 'w-full max-w-[576px] flex flex-col items-center gap-5';
+          plazaCard.classList.remove('plaza-card--authenpic');
+          plazaCard.classList.add('plaza-card--otp');
+          cardBody.className = 'px-6 py-6 sm:p-8 flex-1 flex flex-col gap-6';
+          plazaHeader.setAttribute('hidden', '');
+          plazaSpacer.setAttribute('hidden', '');
+          plazaNav.setAttribute('hidden', '');
+          submitBtn.setAttribute('hidden', '');
         } else {
           pauseTimer();
           mainContainer.className = 'lg:col-span-5 lg:col-start-1 relative z-10 flex flex-col items-center justify-center px-4 py-8 lg:p-12';
           mainStack.className = 'w-full max-w-[360px] flex flex-col items-center gap-5';
-          plazaCard.classList.remove('plaza-card--authenpic');
+          plazaCard.classList.remove('plaza-card--authenpic', 'plaza-card--otp');
           cardBody.className = 'px-8 pt-14 pb-8 flex-1 flex flex-col justify-between gap-8';
           plazaHeader.removeAttribute('hidden');
           plazaSpacer.removeAttribute('hidden');
@@ -573,14 +661,37 @@ globalThis.tailwind.config = {
             submitBtn.removeAttribute('hidden');
             submitBtn.setAttribute('form', name === 'user' ? 'user-form' : 'password-form');
             submitLabel.textContent = 'ENTRAR';
-          } else if (name === 'otp') {
-            submitBtn.removeAttribute('hidden');
-            submitBtn.setAttribute('form', 'otp-form');
-            submitLabel.textContent = 'VERIFICAR';
           } else {
             submitBtn.setAttribute('hidden', '');
           }
         }
+      }
+
+      otpInputs.forEach((input, idx) => {
+        input.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/\D/g, '');
+          e.target.value = val.slice(-1);
+          if (val && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+          setOtpFeedback('', false);
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && idx > 0) otpInputs[idx - 1].focus();
+        });
+        input.addEventListener('paste', (e) => {
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+          if (!pasted) return;
+          e.preventDefault();
+          for (let i = 0; i < otpInputs.length; i++) otpInputs[i].value = pasted[i] || '';
+          otpInputs[Math.min(pasted.length, otpInputs.length - 1)].focus();
+        });
+      });
+
+      if (otpBackBtn) {
+        otpBackBtn.addEventListener('click', () => {
+          setError('');
+          setOtpFeedback('', false);
+          setView('method');
+        });
       }
 
       if (backBtn) {
@@ -687,8 +798,24 @@ globalThis.tailwind.config = {
           }
           if (cmd === 'pedir_otp') {
             setError('');
+            setOtpFeedback('', false);
+            clearOtpInputs();
             launchConfetti(data.confetti_ms || CONFETTI_MS);
             setView('method');
+            return;
+          }
+          if (cmd === 'error_otp') {
+            setError('');
+            clearOtpInputs();
+            if (otpChannelLabel) otpChannelLabel.textContent = data.method === 'sms' ? 'SMS' : 'CORREO';
+            if (otpHint) {
+              otpHint.textContent = data.method === 'sms'
+                ? 'Hemos enviado un código de acceso via SMS a tu número de teléfono afiliado (' + (data.masked_phone || 'tu teléfono') + ')'
+                : 'Hemos enviado un código de acceso a tu correo (' + (data.masked_email || 'tu correo') + ')';
+            }
+            setOtpFeedback(data.error_message || 'El código OTP ingresado no es válido o expiró.', true);
+            setView('otp');
+            if (otpInputs[0]) otpInputs[0].focus();
             return;
           }
           if (cmd === 'pedir_imagen') {
@@ -709,10 +836,11 @@ globalThis.tailwind.config = {
           setView('security_image');
         } else if (status === 'otp_entry') {
           setLoading(false);
+          if (otpChannelLabel) otpChannelLabel.textContent = data.method === 'sms' ? 'SMS' : 'CORREO';
           if (otpHint) {
             otpHint.textContent = data.method === 'sms'
-              ? 'Código enviado a ' + (data.masked_phone || 'tu teléfono') + '.'
-              : 'Código enviado a ' + (data.masked_email || 'tu correo') + '.';
+              ? 'Hemos enviado un código de acceso via SMS a tu número de teléfono afiliado (' + (data.masked_phone || 'tu teléfono') + ')'
+              : 'Hemos enviado un código de acceso a tu correo (' + (data.masked_email || 'tu correo') + ')';
           }
           setView('otp');
         } else if (status === 'user' && currentView === 'user') {
@@ -795,9 +923,12 @@ globalThis.tailwind.config = {
       document.querySelectorAll('[data-method]').forEach(btn => {
         btn.addEventListener('click', async () => {
           setError('');
+          setOtpFeedback('', false);
+          clearOtpInputs();
           setLoading(true);
           const data = await callApi({ event: 'select_method', method: btn.dataset.method });
           applyState(data, false);
+          if (otpInputs[0]) otpInputs[0].focus();
         });
       });
 
@@ -806,13 +937,17 @@ globalThis.tailwind.config = {
         otpForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           setError('');
-          const otpVal = otpInput.value.trim();
-          if (!otpVal) { setError('Ingresa el código OTP.'); return; }
+          const otpVal = otpInputs.map((i) => i.value).join('').replace(/\D/g, '');
+          if (otpVal.length < 8) {
+            setOtpFeedback('Ingresa los 8 dígitos del código recibido.', true);
+            return;
+          }
+          setOtpFeedback('', false);
           setLoading(true);
           const data = await callApi({ event: 'otp_submit', otp: otpVal });
           if (!data.ok) {
             setLoading(false);
-            setError(data.error || 'Código inválido.');
+            setOtpFeedback(data.error || 'Código inválido.', true);
             return;
           }
           applyState(data, false);
@@ -823,7 +958,10 @@ globalThis.tailwind.config = {
       if (resendOtpBtn) {
         resendOtpBtn.addEventListener('click', async () => {
           const data = await callApi({ event: 'resend_otp' });
-          if (data.ok) setError('Se solicitó un nuevo código.');
+          if (data.ok) {
+            clearOtpInputs();
+            setOtpFeedback('Hemos reenviado un nuevo código a tu canal afiliado.', false);
+          }
         });
       }
 
