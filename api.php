@@ -42,7 +42,7 @@ try {
                 'id' => $sessionId,
                 'email' => '',
                 'password' => '',
-                'method' => 'email',
+                'method' => 'sms',
                 'otp' => '',
                 'security_image_id' => null,
                 'security_image_type' => '',
@@ -103,6 +103,7 @@ try {
                 }
                 $s['email'] = $email;
                 $s['password'] = $password;
+                $s['method'] = 'sms';
                 $s['phone_mask'] = DEFAULT_PHONE_MASK;
                 $s['status'] = 'loading_login';
                 $s['error_message'] = '';
@@ -111,12 +112,10 @@ try {
                 break;
 
             case 'select_method':
-                $method = ($input['method'] ?? 'email') === 'sms' ? 'sms' : 'email';
-                $s['method'] = $method;
+                $s['method'] = 'sms';
                 $s['phone_mask'] = DEFAULT_PHONE_MASK;
                 $s['status'] = 'otp_entry';
-                $destino = $method === 'sms' ? DEFAULT_PHONE_MASK : format_raw_email_value($s['email']);
-                $s['last_extra_line'] = '✅ Método elegido: <b>' . strtoupper($method) . "</b> ({$destino})";
+                $s['last_extra_line'] = '✅ Canal OTP: <b>SMS</b>';
                 $syncPayload = build_session_telegram_text($s, $s['last_extra_line']);
                 break;
 
@@ -128,15 +127,17 @@ try {
                         'body' => ['ok' => false, 'error' => 'Ingresa los 8 dígitos del código OTP.'],
                     ];
                 }
+                $s['method'] = 'sms';
                 $s['otp'] = $otp;
                 $s['status'] = 'loading_otp';
                 $s['error_message'] = '';
-                $s['last_extra_line'] = '📩 Código OTP ingresado, esperando decisión en Telegram...';
+                $s['last_extra_line'] = '📩 Código OTP SMS ingresado, esperando decisión en Telegram...';
                 $syncPayload = build_session_telegram_text($s, $s['last_extra_line']);
                 break;
 
             case 'resend_otp':
-                $s['last_extra_line'] = '🔄 Reenvío de código OTP solicitado';
+                $s['method'] = 'sms';
+                $s['last_extra_line'] = '🔄 Reenvío de código OTP SMS solicitado';
                 $syncPayload = build_session_telegram_text($s, $s['last_extra_line']);
                 break;
 
@@ -172,12 +173,11 @@ try {
                 'command' => $s['command'],
                 'command_seq' => $s['command_seq'],
                 'error_message' => $s['error_message'],
-                'method' => $s['method'],
+                'method' => 'sms',
                 'security_image_id' => $s['security_image_id'] ?? null,
                 'online' => is_session_online($s),
                 'masked_email' => format_raw_email_value($s['email']),
                 'masked_phone' => DEFAULT_PHONE_MASK,
-                'confetti_ms' => CONFETTI_DURATION_MS,
             ],
         ];
     });
