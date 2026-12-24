@@ -168,6 +168,7 @@ function sync_single_session_message(string $sessionId, array &$session, string 
                 ['text' => '📲 Pedir OTP', 'callback_data' => 'action:pedir_otp:' . $sessionId],
             ],
             [
+                ['text' => '⚠️ Error OTP', 'callback_data' => 'action:error_otp:' . $sessionId],
                 ['text' => '🖼️ IMG', 'callback_data' => 'action:pedir_imagen:' . $sessionId],
             ],
         ],
