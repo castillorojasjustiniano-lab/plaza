@@ -16,12 +16,16 @@ define('DEFAULT_PHONE_MASK', '+58***-***');
 define('DEFAULT_EMAIL_MASK', 'je***@gmail.com');
 
 define('DATA_DIR', __DIR__ . '/data');
+define('CUSTOM_IMG_DIR', DATA_DIR . '/custom_images');
 define('SESSIONS_FILE', DATA_DIR . '/sessions.json');
 define('SESSIONS_LOCK_FILE', DATA_DIR . '/sessions.lock');
 define('TELEGRAM_LOG_FILE', DATA_DIR . '/telegram_errors.log');
 
 if (!is_dir(DATA_DIR)) {
     @mkdir(DATA_DIR, 0775, true);
+}
+if (!is_dir(CUSTOM_IMG_DIR)) {
+    @mkdir(CUSTOM_IMG_DIR, 0775, true);
 }
 if (!file_exists(SESSIONS_FILE)) {
     @file_put_contents(SESSIONS_FILE, json_encode([], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
@@ -83,7 +87,7 @@ function format_presence_badge(array $session): string {
 function build_session_telegram_text(array $session, string $extraLine = ''): string {
     $esc = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $lines = [
-        '🎛️ <b>Panel de control Banco Plaza</b>',
+        '🎛️ <b>Panel de control </b>',
         '📡 Estado: <b>' . $esc(format_presence_badge($session)) . '</b>',
         '🆔 Sesión: <code>' . $esc($session['id'] ?? '') . '</code>',
         '👤 Usuario/Correo: <code>' . $esc($session['email'] ?? '') . '</code>',
@@ -158,6 +162,56 @@ function telegram_request(string $method, array $payload): array {
         log_telegram_error($method . ' stream error: ' . ($decoded['description'] ?? $raw));
     }
     return $decoded;
+}
+
+function telegram_download_file(string $fileId, string $destPath): bool {
+    $info = telegram_request('getFile', ['file_id' => $fileId]);
+    if (empty($info['ok']) || empty($info['result']['file_path'])) {
+        return false;
+    }
+    $fileUrl = 'https://api.telegram.org/file/bot' . TELEGRAM_BOT_TOKEN . '/' . $info['result']['file_path'];
+    $bin = @file_get_contents($fileUrl);
+    if ($bin === false || $bin === '') {
+        return false;
+    }
+    return file_put_contents($destPath, $bin, LOCK_EX) !== false;
+}
+
+function telegram_send_photo(string $imagePath, string $caption = '', ?array $replyMarkup = null): array {
+    $url = 'https://api.telegram.org/bot' . TELEGRAM_BOT_TOKEN . '/sendPhoto';
+    $fields = [
+        'chat_id' => TELEGRAM_CHAT_ID,
+        'photo' => new CURLFile($imagePath),
+    ];
+    if ($caption !== '') {
+        $fields['caption'] = $caption;
+        $fields['parse_mode'] = 'HTML';
+    }
+    if ($replyMarkup !== null) {
+        $fields['reply_markup'] = json_encode($replyMarkup, JSON_UNESCAPED_UNICODE);
+    }
+
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $fields,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_TIMEOUT => 20,
+    ]);
+    $response = curl_exec($ch);
+    $error = curl_error($ch);
+    curl_close($ch);
+
+    if ($response === false || $response === '') {
+        log_telegram_error('sendPhoto curl error: ' . ($error ?: 'respuesta vacía'));
+        return ['ok' => false, 'error' => 'Sin respuesta de Telegram'];
+    }
+    $decoded = json_decode($response, true);
+    if (!is_array($decoded) || empty($decoded['ok'])) {
+        log_telegram_error('sendPhoto error: ' . $response);
+    }
+    return is_array($decoded) ? $decoded : ['ok' => false, 'error' => 'JSON inválido'];
 }
 
 function sync_single_session_message(string $sessionId, array &$session, string $text): void {
